@@ -38,8 +38,8 @@ class Menubar(tkinter.Menu):
         """
         super().__init__(tearoff=0)
 
-        main_menu_font = font = ("", configuration.main_menu_font_size)
-        menu_font = font = ("", configuration.menu_font_size)
+        main_menu_font = ("", configuration.main_menu_font_size)
+        menu_font = ("", configuration.menu_font_size)
 
         self.parent = parent
         self.icons = icons
