@@ -16,16 +16,14 @@ import tkinter
 
 """Main window shown on screen."""
 
-import tkinter
 from tkinter import messagebox
 
+from configuration import Configuration
 from gui.canvas import Canvas
-from gui.menubar import Menubar
 from gui.icons import Icons
+from gui.menubar import Menubar
 from gui.status_bar import StatusBar
 from gui.toolbar import Toolbar
-
-from configuration import Configuration
 
 
 class MainWindow:
