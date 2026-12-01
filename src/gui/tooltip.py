@@ -1,4 +1,5 @@
 """Create a tooltip for a given widget."""
+
 #
 #  (C) Copyright 2019, 2020, 2026  Pavel Tisnovsky
 #
@@ -15,6 +16,8 @@
 # taken from:
 # https://stackoverflow.com/questions/3221956/how-do-i-display-tooltips-in-tkinter#36221216
 
+from typing import Optional
+
 import tkinter
 
 
@@ -25,7 +28,9 @@ class Tooltip:
         """
         Create a Tooltip attached to the given tkinter widget.
 
-        Initializes tooltip configuration (delay and wrap length), stores the widget and text, and binds the widget's <Enter>, <Leave>, and <ButtonPress> events to manage showing and hiding the tooltip.
+        Initializes tooltip configuration (delay and wrap length), stores the
+        widget and text, and binds the widget's <Enter>, <Leave>, and
+        <ButtonPress> events to manage showing and hiding the tooltip.
 
         Parameters:
             widget (tkinter.Button): Target widget to attach the tooltip to.
@@ -43,19 +48,21 @@ class Tooltip:
 
     def enter(self, event: tkinter.Event | None = None) -> None:
         """
-        Schedule the tooltip to appear after the configured delay when the pointer enters the widget.
+        Schedule the tooltip to appear after the configured delay when the pointer enters widget.
 
         Parameters:
-            event (tkinter.Event | None): Optional event from the widget's Enter binding (ignored).
+            event (tkinter.Event | None): Optional event from the widget's
+            Enter binding (ignored).
         """
         self.schedule()
 
     def leave(self, event: tkinter.Event | None = None) -> None:
         """
-        Cancel any scheduled tooltip display and hide the tooltip when the pointer leaves the widget.
+        Cancel any scheduled tooltip display and hide the tooltip when the pointer leaves widget.
 
         Parameters:
-            event (tkinter.Event | None): The leave event from the widget, or None if invoked directly.
+            event (tkinter.Event | None): The leave event from the widget, or
+            None if invoked directly.
         """
         self.unschedule()
         self.hidetip()
@@ -64,7 +71,8 @@ class Tooltip:
         """
         Schedule showing the tooltip after the configured delay.
 
-        Cancels any previously scheduled show and sets a new timer to call `showtip` after `waittime` milliseconds.
+        Cancels any previously scheduled show and sets a new timer to call
+        `showtip` after `waittime` milliseconds.
         """
         self.unschedule()
         self.id = self.widget.after(self.waittime, self.showtip)
@@ -73,7 +81,8 @@ class Tooltip:
         """
         Cancel any pending scheduled tooltip display and clear the stored schedule id.
 
-        If a callback was scheduled with the widget's `after`, cancels it via `widget.after_cancel`; does nothing when no schedule exists.
+        If a callback was scheduled with the widget's `after`, cancels it via
+        `widget.after_cancel`; does nothing when no schedule exists.
         """
         id = self.id
         self.id = None
@@ -84,13 +93,15 @@ class Tooltip:
         """
         Display the tooltip near the associated widget.
 
-        Creates a borderless toplevel window positioned adjacent to the widget and shows the configured tooltip text.
+        Creates a borderless toplevel window positioned adjacent to the widget
+        and shows the configured tooltip text.
 
         Parameters:
-                event (tkinter.Event | None): Optional event that triggered showing the tooltip; ignored by this method.
+                event (tkinter.Event | None): Optional event that triggered
+                showing the tooltip; ignored by this method.
         """
         x = y = 0
-        x, y, cx, cy = self.widget.bbox("insert")
+        x, y, _, _ = self.widget.bbox("insert")
         x += self.widget.winfo_rootx() + 25
         y += self.widget.winfo_rooty() + 20
         # creates a toplevel window
