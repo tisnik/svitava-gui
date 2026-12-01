@@ -14,7 +14,6 @@
 
 import tkinter
 
-
 from gui.dialogs.complex_fractal_type_dialog import ComplexFractalTypeDialog
 from gui.dialogs.dynamic_fractal_type_dialog import DynamicFractalTypeDialog
 from gui.dialogs.ifs_fractal_type_dialog import IFSFractalTypeDialog

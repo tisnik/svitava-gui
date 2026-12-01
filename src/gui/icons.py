@@ -15,18 +15,18 @@
 import tkinter
 
 import icons.application_exit
-import icons.help_faq
-import icons.help_about
-import icons.fractal_new
+import icons.configure
+import icons.draw_arrow_forward
+import icons.edit
 import icons.file_open
 import icons.file_save
 import icons.file_save_as
-import icons.filter_new
 import icons.fill_color
-import icons.edit
-import icons.draw_arrow_forward
+import icons.filter_new
+import icons.fractal_new
+import icons.help_about
+import icons.help_faq
 import icons.pattern
-import icons.configure
 
 
 class Icons:

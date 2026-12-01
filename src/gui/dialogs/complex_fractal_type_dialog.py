@@ -13,7 +13,6 @@
 #
 
 import tkinter
-
 from typing import Callable
 
 
