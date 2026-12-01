@@ -14,15 +14,14 @@
 
 import tkinter
 
-from gui.dialogs.about_dialog import about
-from gui.dialogs.help_dialog import help
-from gui.dialogs.fractal_type_dialog import select_fractal_type_dialog
-from gui.dialogs.pattern_type_dialog import select_pattern_type_dialog
-from gui.dialogs.filter_type_dialog import select_filter_type_dialog
-from gui.dialogs.color_mapper_dialog import select_color_mapper_dialog
-from gui.dialogs.settings_dialog import settings_dialog
-
 from configuration import Configuration
+from gui.dialogs.about_dialog import about
+from gui.dialogs.color_mapper_dialog import select_color_mapper_dialog
+from gui.dialogs.filter_type_dialog import select_filter_type_dialog
+from gui.dialogs.fractal_type_dialog import select_fractal_type_dialog
+from gui.dialogs.help_dialog import help
+from gui.dialogs.pattern_type_dialog import select_pattern_type_dialog
+from gui.dialogs.settings_dialog import settings_dialog
 
 
 class Menubar(tkinter.Menu):
