@@ -14,12 +14,11 @@
 
 import tkinter
 
-from gui.tooltip import Tooltip
+from configuration import Configuration
 from gui.dialogs.fractal_type_dialog import select_fractal_type_dialog
 from gui.dialogs.pattern_type_dialog import select_pattern_type_dialog
 from gui.dialogs.settings_dialog import settings_dialog
-
-from configuration import Configuration
+from gui.tooltip import Tooltip
 
 
 class Toolbar(tkinter.LabelFrame):
