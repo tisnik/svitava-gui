@@ -1,8 +1,10 @@
 PATH_TO_PLANTUML := ~/bin
 
+ARTIFACT_DIR := $(if $(ARTIFACT_DIR),$(ARTIFACT_DIR),tests/test_results)
+
 
 run: ## Run the service locally
-	python -B src/svitava-gui.py
+	python -B src/svitava_gui.py
 
 
 test-unit: ## Run the unit tests

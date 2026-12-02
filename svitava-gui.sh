@@ -1,1 +1,1 @@
-python -B src/svitava-gui.py
+python -B src/svitava_gui.py
