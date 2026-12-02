@@ -16,9 +16,8 @@
 # taken from:
 # https://stackoverflow.com/questions/3221956/how-do-i-display-tooltips-in-tkinter#36221216
 
-from typing import Optional
-
 import tkinter
+from typing import Optional
 
 
 class Tooltip:
