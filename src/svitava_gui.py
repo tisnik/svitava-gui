@@ -10,8 +10,8 @@
 #      Pavel Tisnovsky
 #
 
-from gui.main_window import MainWindow
 from configuration import Configuration
+from gui.main_window import MainWindow
 
 configuration = Configuration()
 
