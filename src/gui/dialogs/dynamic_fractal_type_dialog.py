@@ -22,7 +22,8 @@ class DynamicFractalTypeDialog(tkinter.Toplevel):
         Initialize the DynamicFractalTypeDialog as a Toplevel window attached to the given parent.
 
         Parameters:
-            parent: The parent Tk or widget to which this dialog window will be attached.
+            - parent: The parent Tk or widget to which this dialog window will
+              be attached.
         """
         tkinter.Toplevel.__init__(self, parent)
         top_part = tkinter.LabelFrame(self, text="Dynamic fractal", padx=5, pady=5)
