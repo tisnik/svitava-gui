@@ -22,7 +22,8 @@ class ColorMapperDialog(tkinter.Toplevel):
         Create a modal top-level dialog for selecting color mapper.
 
         Parameters:
-            parent (tkinter.Widget): Parent widget or window that owns this dialog.
+            - parent (tkinter.Widget): Parent widget or window that owns this
+              dialog.
         """
         tkinter.Toplevel.__init__(self, parent)
         top_part = tkinter.LabelFrame(
@@ -59,7 +60,9 @@ class ColorMapperDialog(tkinter.Toplevel):
         """
         Display the dialog (restore if minimized) and block until the window is closed.
 
-        This brings the dialog to the foreground if it was minimized and then waits for the dialog window to be destroyed, preventing code execution from continuing until the user closes the dialog.
+        This brings the dialog to the foreground if it was minimized and then
+        waits for the dialog window to be destroyed, preventing code execution
+        from continuing until the user closes the dialog.
         """
         self.wm_deiconify()
         self.wait_window()
