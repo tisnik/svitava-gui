@@ -33,7 +33,8 @@ class FractalTypeDialog(tkinter.Toplevel):
         Escape key) and grabs focus to make the dialog modal.
 
         Parameters:
-            parent: The parent widget for this dialog (typically a tkinter root or window).
+            - parent: The parent widget for this dialog (typically a tkinter
+              root or window).
         """
         tkinter.Toplevel.__init__(self, parent)
         top_part = tkinter.LabelFrame(self, text="Fractal type", padx=5, pady=5)
