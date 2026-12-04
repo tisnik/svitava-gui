@@ -22,7 +22,8 @@ class FilterTypeDialog(tkinter.Toplevel):
         Create a modal top-level dialog for selecting filter type.
 
         Parameters:
-            parent (tkinter.Widget): Parent widget or window that owns this dialog.
+            - parent (tkinter.Widget): Parent widget or window that owns this
+              dialog.
         """
         tkinter.Toplevel.__init__(self, parent)
         top_part = tkinter.LabelFrame(
