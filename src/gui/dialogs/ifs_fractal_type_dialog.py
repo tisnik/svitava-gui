@@ -22,8 +22,8 @@ class IFSFractalTypeDialog(tkinter.Toplevel):
         Create the IFSFractalTypeDialog as a tkinter Toplevel window attached to the given parent.
 
         Parameters:
-            parent (tkinter.Widget): The parent/master widget or window to
-            which this dialog will be attached.
+            - parent (tkinter.Widget): The parent/master widget or window to
+              which this dialog will be attached.
         """
         tkinter.Toplevel.__init__(self, parent)
         top_part = tkinter.LabelFrame(self, text="IFS", padx=5, pady=5)
