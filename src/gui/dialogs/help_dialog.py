@@ -25,8 +25,8 @@ class HelpDialog(tkinter.Toplevel):
         the window close control both close the dialog.
 
         Parameters:
-                parent (tkinter.Tk or tkinter.Toplevel): The parent window to
-                which the dialog is transient; may be None.
+            - parent (tkinter.Tk or tkinter.Toplevel): The parent window to
+              which the dialog is transient; may be None.
         """
         tkinter.Toplevel.__init__(self, parent)
         self.title("Nápověda")
