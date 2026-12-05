@@ -30,10 +30,13 @@ class Toolbar(tkinter.LabelFrame):
         """
         Create and configure the toolbar frame and its widgets for the given main window.
 
-        Initializes the LabelFrame labeled "Tools", creates the project load button with its icon and tooltip, adds a spacer, and arranges these widgets using the grid geometry manager.
+        Initializes the LabelFrame labeled "Tools", creates the project load
+        button with its icon and tooltip, adds a spacer, and arranges these
+        widgets using the grid geometry manager.
 
         Parameters:
-            main_window: The application main window object that provides UI resources (for example, icon references) used by toolbar widgets.
+            - main_window: The application main window object that provides UI
+              resources (for example, icon references) used by toolbar widgets.
         """
         super().__init__(
             parent, text="Tools", padx=5, pady=5, font=("", configuration.gui_font_size)
