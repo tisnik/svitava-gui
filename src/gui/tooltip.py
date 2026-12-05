@@ -32,8 +32,9 @@ class Tooltip:
         <ButtonPress> events to manage showing and hiding the tooltip.
 
         Parameters:
-            widget (tkinter.Button): Target widget to attach the tooltip to.
-            text (str): Text to display inside the tooltip. Defaults to "widget info".
+            - widget (tkinter.Button): Target widget to attach the tooltip to.
+            - text (str): Text to display inside the tooltip. Defaults to
+              "widget info".
         """
         self.waittime = 500  # miliseconds
         self.wraplength = 180  # pixels
