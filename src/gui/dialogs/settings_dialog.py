@@ -18,8 +18,13 @@ import tkinter
 class SettingsDialog(tkinter.Toplevel):
     """Implementation of application settings dialog."""
 
-    def __init__(self, parent) -> None:
-        """Initialize the dialog."""
+    def __init__(self, parent: tkinter.Tk) -> None:
+        """Initialize the dialog.
+
+        Parameters:
+            - parent: The parent widget for this dialog (typically a tkinter
+              root or window).
+        """
         tkinter.Toplevel.__init__(self, parent)
         self.title("Settings")
 
