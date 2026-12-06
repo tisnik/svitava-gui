@@ -24,7 +24,8 @@ class PatternTypeDialog(tkinter.Toplevel):
         Initialize the pattern type selection dialog as a modal top-level window.
 
         Parameters:
-            parent: The parent widget for this dialog (typically a tkinter root or window).
+            - parent: The parent widget for this dialog (typically a tkinter
+              root or window).
         """
         tkinter.Toplevel.__init__(self, parent)
         top_part = tkinter.LabelFrame(self, text="Fractal type", padx=5, pady=5)
