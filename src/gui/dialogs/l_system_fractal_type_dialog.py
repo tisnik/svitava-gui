@@ -22,7 +22,8 @@ class LSystemFractalTypeDialog(tkinter.Toplevel):
         Initialize the LSystemFractalTypeDialog attached to the given parent window.
 
         Parameters:
-            parent (tkinter.Widget): The parent or master window that will own this dialog.
+            - parent (tkinter.Widget): The parent or master window that will
+              own this dialog.
         """
         tkinter.Toplevel.__init__(self, parent)
         top_part = tkinter.LabelFrame(self, text="L-systems", padx=5, pady=5)
