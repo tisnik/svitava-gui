@@ -37,7 +37,9 @@ class FractalTypeDialog(tkinter.Toplevel):
               root or window).
         """
         tkinter.Toplevel.__init__(self, parent)
-        top_part = tkinter.LabelFrame(self, text="Fractal type", padx=5, pady=5)
+        top_part = tkinter.LabelFrame(
+            self, text="Fractal type", padx=5, pady=5
+        )
         top_part.grid(row=1, column=1, columnspan=2, sticky="NWSE")
 
         _cplx_button, _cplx_icons = self.fractal_button(
@@ -82,6 +84,8 @@ class FractalTypeDialog(tkinter.Toplevel):
 
         # close the dialog on 'x' click
         self.protocol("WM_DELETE_WINDOW", self.destroy)
+
+        self.icons = icons
 
         # get the focus
         self.grab_set()
@@ -142,7 +146,7 @@ class FractalTypeDialog(tkinter.Toplevel):
         """
         Open the dialog for selecting or configuring a complex-plane fractal type.
         """
-        ComplexFractalTypeDialog(self)
+        ComplexFractalTypeDialog(self, self.icons)
 
     def on_dynamic_clicked(self):
         """
@@ -150,7 +154,7 @@ class FractalTypeDialog(tkinter.Toplevel):
 
         Instantiates a DynamicFractalTypeDialog with no parent.
         """
-        DynamicFractalTypeDialog(self)
+        DynamicFractalTypeDialog(self, self.icons)
 
     def on_ifs_clicked(self):
         """
@@ -159,7 +163,7 @@ class FractalTypeDialog(tkinter.Toplevel):
         Creates an IFSFractalTypeDialog with no parent window, triggering the
         dialog UI for configuring an IFS fractal.
         """
-        IFSFractalTypeDialog(self)
+        IFSFractalTypeDialog(self, self.icons)
 
     def on_l_system_clicked(self):
         """
@@ -167,7 +171,7 @@ class FractalTypeDialog(tkinter.Toplevel):
 
         Instantiates the LSystemFractalTypeDialog with no parent window.
         """
-        LSystemFractalTypeDialog(self)
+        LSystemFractalTypeDialog(self, self.icons)
 
 
 def select_fractal_type_dialog(parent, icons):
