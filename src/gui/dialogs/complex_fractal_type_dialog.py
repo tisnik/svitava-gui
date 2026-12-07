@@ -18,7 +18,7 @@ from collections.abc import Callable
 
 class ComplexFractalTypeDialog(tkinter.Toplevel):
 
-    def __init__(self, parent: tkinter.Tk) -> None:
+    def __init__(self, parent: tkinter.Tk, icons) -> None:
         """
         Create a modal top-level dialog for selecting a fractal in the complex plane.
 
@@ -35,7 +35,7 @@ class ComplexFractalTypeDialog(tkinter.Toplevel):
         top_part = tkinter.LabelFrame(
             self, text="Fractal in complex plane", padx=5, pady=5
         )
-        top_part.grid(row=1, column=1, sticky="NWSE")
+        top_part.grid(row=1, column=1, columnspan=2, sticky="NWSE")
 
         _mandelbrot_button, _mandelbrot_icons = self.fractal_button(
             top_part, "Mandelbrot", "mandelbrot", 0, 1, self.on_mandelbrot_clicked
@@ -54,8 +54,25 @@ class ComplexFractalTypeDialog(tkinter.Toplevel):
         )
 
         # rest
-        cancelButton = tkinter.Button(self, text="Cancel", command=self.cancel)
+        cancelButton = tkinter.Button(
+            self,
+            text="Cancel",
+            width=100,
+            image=icons.exit_icon,
+            compound=tkinter.LEFT,
+            command=self.cancel,
+        )
         cancelButton.grid(row=2, column=1, sticky="NWSE")
+
+        helpButton = tkinter.Button(
+            self,
+            text="Help",
+            width=100,
+            image=icons.help_faq_icon,
+            compound=tkinter.LEFT,
+            command=self.help,
+        )
+        helpButton.grid(row=2, column=2, sticky="NWSE")
 
         # how the buttons should behave
         self.bind("<Escape>", lambda event: self.destroy())
@@ -120,6 +137,9 @@ class ComplexFractalTypeDialog(tkinter.Toplevel):
         Destroys the Toplevel window, closing the dialog and releasing its associated resources.
         """
         self.destroy()
+
+    def help(self):
+        pass
 
     def show(self) -> None:
         """
