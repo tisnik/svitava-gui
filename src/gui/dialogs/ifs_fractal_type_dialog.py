@@ -17,7 +17,7 @@ import tkinter
 
 class IFSFractalTypeDialog(tkinter.Toplevel):
 
-    def __init__(self, parent):
+    def __init__(self, parent: tkInter.Tk, icons):
         """
         Create the IFSFractalTypeDialog as a tkinter Toplevel window attached to the given parent.
 
@@ -26,12 +26,31 @@ class IFSFractalTypeDialog(tkinter.Toplevel):
               which this dialog will be attached.
         """
         tkinter.Toplevel.__init__(self, parent)
-        top_part = tkinter.LabelFrame(self, text="IFS", padx=5, pady=5)
-        top_part.grid(row=1, column=1, sticky="NWSE")
+        top_part = tkinter.LabelFrame(
+            self, text="IFS", padx=5, pady=5
+        )
+        top_part.grid(row=1, column=1, columnspan=2, sticky="NWSE")
 
         # rest
-        cancelButton = tkinter.Button(self, text="Cancel", command=self.cancel)
+        cancelButton = tkinter.Button(
+            self,
+            text="Cancel",
+            width=100,
+            image=icons.exit_icon,
+            compound=tkinter.LEFT,
+            command=self.cancel,
+        )
         cancelButton.grid(row=2, column=1, sticky="NWSE")
+
+        helpButton = tkinter.Button(
+            self,
+            text="Help",
+            width=100,
+            image=icons.help_faq_icon,
+            compound=tkinter.LEFT,
+            command=self.help,
+        )
+        helpButton.grid(row=2, column=2, sticky="NWSE")
 
         # how the buttons should behave
         self.bind("<Escape>", lambda event: self.destroy())
@@ -54,6 +73,9 @@ class IFSFractalTypeDialog(tkinter.Toplevel):
         Destroys the Toplevel window, closing the dialog and releasing its associated resources.
         """
         self.destroy()
+
+    def help(self):
+        pass
 
     def show(self):
         """
