@@ -14,6 +14,7 @@
 
 import tkinter
 
+from gui.common.image_button import image_button
 
 class DynamicFractalTypeDialog(tkinter.Toplevel):
 
@@ -36,8 +37,8 @@ class DynamicFractalTypeDialog(tkinter.Toplevel):
         )
         top_part.grid(row=1, column=1, sticky="NWSE")
 
-        _lorenz_button, _lorenz_icons = self.dsystem_button(
-            top_part, "Lorenz", "lorenz", 0, 1, self.on_lorenz_clicked
+        _lorenz_button, _lorenz_icons = image_button(
+            top_part, "Lorenz", "dynamic", "lorenz", 0, 1, self.on_lorenz_clicked
         )
 
         # rest
@@ -74,48 +75,6 @@ class DynamicFractalTypeDialog(tkinter.Toplevel):
         self.grab_set()
         self.parent = parent
         _lorenz_button.focus()
-
-    def dsystem_button(
-        self,
-        placement: tkinter.Widget,
-        text: str,
-        icon_name: str,
-        row: int,
-        column: int,
-        command: Callable,
-    ) -> tuple[tkinter.Widget, tuple[tkinter.PhotoImage, tkinter.PhotoImage]]:
-        """
-        Create and place a framed button for selecting a dynamic system with hoverable icons.
-
-        Parameters:
-            - placement: The parent tkinter widget or container where the
-              button will be placed.
-            - text (str): Label displayed below the icon on the button.
-            - icon_name (str): Base name of the icon files located in the
-              images/ directory (without suffix).
-            - row (int): Grid row index where the button will be placed.
-            - column (int): Grid column index where the button will be placed.
-            - command (callable): Callback invoked when the button is clicked.
-
-        Returns:
-            - tuple: (button, icons) where `button` is the created
-              tkinter.Button and `icons` is a two-tuple (color_photoimage,
-              bw_photoimage) of tkinter.PhotoImage objects used for hover and
-              default states.
-        """
-        icons = (
-            tkinter.PhotoImage(file="images/dynamic/" + icon_name + ".png"),
-            tkinter.PhotoImage(file="images/dynamic/" + icon_name + "_bw.png"),
-        )
-
-        button = tkinter.Button(placement, command=command)
-        button.config(text=text, image=icons[1], compound=tkinter.TOP)
-        button.grid(row=row, column=column)
-
-        button.bind("<Enter>", lambda e: button.config(image=icons[0]))
-        button.bind("<Leave>", lambda e: button.config(image=icons[1]))
-
-        return button, icons
 
     def cancel(self) -> None:
         """
