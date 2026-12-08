@@ -14,6 +14,7 @@
 
 import tkinter
 
+from gui.common.image_button import image_button
 from gui.dialogs.complex_fractal_type_dialog import ComplexFractalTypeDialog
 from gui.dialogs.dynamic_fractal_type_dialog import DynamicFractalTypeDialog
 from gui.dialogs.ifs_fractal_type_dialog import IFSFractalTypeDialog
@@ -42,17 +43,17 @@ class FractalTypeDialog(tkinter.Toplevel):
         )
         top_part.grid(row=1, column=1, columnspan=2, sticky="NWSE")
 
-        _cplx_button, _cplx_icons = self.fractal_button(
-            top_part, "In complex plane", "mandelbrot", 0, 1, self.on_cplx_clicked
+        _cplx_button, _cplx_icons = image_button(
+            top_part, "In complex plane", "new_fractal", "mandelbrot", 0, 1, self.on_cplx_clicked
         )
-        _dynamic_button, _dynamic_icons = self.fractal_button(
-            top_part, "Dynamic system", "dynamic", 0, 2, self.on_dynamic_clicked
+        _dynamic_button, _dynamic_icons = image_button(
+            top_part, "Dynamic system", "new_fractal", "dynamic", 0, 2, self.on_dynamic_clicked
         )
-        _ifs_button, _ifs_icons = self.fractal_button(
-            top_part, "IFS", "ifs", 1, 1, self.on_ifs_clicked
+        _ifs_button, _ifs_icons = image_button(
+            top_part, "IFS", "new_fractal", "ifs", 1, 1, self.on_ifs_clicked
         )
-        _lsystem_button, _lsystem_icons = self.fractal_button(
-            top_part, "L-system system", "lsystem", 1, 2, self.on_l_system_clicked
+        _lsystem_button, _lsystem_icons = image_button(
+            top_part, "L-system system", "new_fractal", "lsystem", 1, 2, self.on_l_system_clicked
         )
 
         # rest
@@ -92,35 +93,6 @@ class FractalTypeDialog(tkinter.Toplevel):
         self.parent = parent
         _cplx_button.focus_set()
 
-    def fractal_button(self, placement, text, icon_name, row, column, command):
-        """
-        Create and place a framed button for selecting a fractal type with hoverable icons.
-
-        Parameters:
-            placement: The parent tkinter widget or container where the button will be placed.
-            text (str): Label displayed below the icon on the button.
-            icon_name (str): Base name of the icon files located in the images/ directory (without suffix).
-            row (int): Grid row index where the button will be placed.
-            column (int): Grid column index where the button will be placed.
-            command (callable): Callback invoked when the button is clicked.
-
-        Returns:
-            tuple: (button, icons) where `button` is the created tkinter.Button and `icons` is a two-tuple
-            (color_photoimage, bw_photoimage) of tkinter.PhotoImage objects used for hover and default states.
-        """
-        icons = (
-            tkinter.PhotoImage(file="images/new_fractal/" + icon_name + ".png"),
-            tkinter.PhotoImage(file="images/new_fractal/" + icon_name + "_bw.png"),
-        )
-
-        button = tkinter.Button(placement, command=command)
-        button.config(text=text, image=icons[1], compound=tkinter.TOP)
-        button.grid(row=row, column=column)
-
-        button.bind("<Enter>", lambda e: button.config(image=icons[0]))
-        button.bind("<Leave>", lambda e: button.config(image=icons[1]))
-
-        return button, icons
 
     def cancel(self):
         """
