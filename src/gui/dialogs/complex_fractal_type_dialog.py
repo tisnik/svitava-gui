@@ -39,19 +39,25 @@ class ComplexFractalTypeDialog(tkinter.Toplevel):
         top_part.grid(row=1, column=1, columnspan=2, sticky="NWSE")
 
         _mandelbrot_button, _mandelbrot_icons = image_button(
-            top_part, "Mandelbrot", "cplx", "mandelbrot", 0, 1, self.on_mandelbrot_clicked
+            top_part, "Mandelbrot variants", "cplx", "mandelbrot", 0, 1, self.on_mandelbrot_clicked
+        )
+        _julia_button, _julia_icons = image_button(
+            top_part, "Julia variants", "cplx", "julia", 0, 2, self.on_julia_clicked
         )
         _barnsley_button, _barnsley_icons = image_button(
-            top_part, "Barnsley", "cplx", "barnsley1", 0, 2, self.on_barnsley_clicked
+            top_part, "Barnsley", "cplx", "barnsley1", 1, 1, self.on_barnsley_clicked
+        )
+        _barnsley_button, _barnsley_icons = image_button(
+            top_part, "Barnsley Julia", "cplx", "barnsleyj", 1, 2, self.on_barnsley_clicked
         )
         _magnet1_button, _magnet1_icons = image_button(
-            top_part, "Magnet1", "cplx", "magnet1", 1, 1, self.on_magnet1_clicked
+            top_part, "Magnet", "cplx", "magnet1", 2, 1, self.on_magnet1_clicked
         )
         _magnet2_button, _magnet2_icons = image_button(
-            top_part, "Magnet2", "cplx", "magnet2", 1, 2, self.on_magnet2_clicked
+            top_part, "Magnet Julia", "cplx", "magnet2", 2, 2, self.on_magnet2_clicked
         )
         _newton_button, _newton_icons = image_button(
-            top_part, "Newton", "cplx", "newton", 2, 1, self.on_newton_clicked
+            top_part, "Newton fractal", "cplx", "newton", 3, 1, self.on_newton_clicked
         )
 
         # rest
@@ -112,6 +118,9 @@ class ComplexFractalTypeDialog(tkinter.Toplevel):
         self.wait_window()
 
     def on_mandelbrot_clicked(self) -> None:
+        pass
+
+    def on_julia_clicked(self) -> None:
         pass
 
     def on_barnsley_clicked(self) -> None:
