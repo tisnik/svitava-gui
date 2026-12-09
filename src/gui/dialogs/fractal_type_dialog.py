@@ -19,6 +19,7 @@ from gui.dialogs.complex_fractal_type_dialog import ComplexFractalTypeDialog
 from gui.dialogs.dynamic_fractal_type_dialog import DynamicFractalTypeDialog
 from gui.dialogs.ifs_fractal_type_dialog import IFSFractalTypeDialog
 from gui.dialogs.l_system_fractal_type_dialog import LSystemFractalTypeDialog
+from gui.dialogs.help_dialog import help
 
 
 class FractalTypeDialog(tkinter.Toplevel):
@@ -101,7 +102,7 @@ class FractalTypeDialog(tkinter.Toplevel):
         self.destroy()
 
     def help(self):
-        pass
+        help()
 
     def show(self):
         """
