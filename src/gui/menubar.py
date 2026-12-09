@@ -215,7 +215,7 @@ class Menubar(tkinter.Menu):
 
         Displays the dialog that lets the user choose a pattern type to create.
         """
-        select_pattern_type_dialog(self.parent)
+        select_pattern_type_dialog(self.parent, self.icons)
 
     def command_filter_type_dialog(self):
         """
