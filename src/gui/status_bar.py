@@ -38,7 +38,9 @@ class StatusBar(tkinter.Frame):
             *args: Values to interpolate into `format`.
 
         Description:
-            Formats the message with `format % args`, sets it on the status label, and refreshes the UI so the new text is displayed immediately.
+            Formats the message with `format % args`, sets it on the status
+            label, and refreshes the UI so the new text is displayed
+            immediately.
         """
         self.label.config(text=format % args)
         self.label.update_idletasks()

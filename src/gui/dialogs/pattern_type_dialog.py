@@ -88,7 +88,8 @@ class PatternTypeDialog(tkinter.Toplevel):
         """
         Show the dialog and block execution until the window is closed.
 
-        This deiconifies the toplevel window and waits for it to be destroyed, returning control after the dialog is closed.
+        This deiconifies the toplevel window and waits for it to be destroyed,
+        returning control after the dialog is closed.
         """
         self.wm_deiconify()
         self.wait_window()
@@ -99,6 +100,7 @@ def select_pattern_type_dialog(parent, icons):
     """
     Open the "Select pattern type" dialog.
 
-    Creates a PatternTypeDialog with no parent, opening the modal dialog that lets the user choose a pattern type.
+    Creates a PatternTypeDialog with no parent, opening the modal dialog that
+    lets the user choose a pattern type.
     """
     PatternTypeDialog(parent, icons)
