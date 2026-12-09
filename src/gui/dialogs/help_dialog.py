@@ -16,7 +16,7 @@ import tkinter
 class HelpDialog(tkinter.Toplevel):
     def __init__(self, parent):
         """
-        Create and display a modal "Nápověda" (Help) dialog attached to the given parent window.
+        Create and display a modal Help dialog attached to the given parent window.
 
         The dialog is transient to the parent, grabs focus, and presents a
         read-only, scrollable text area pre-populated with section headings
@@ -29,7 +29,7 @@ class HelpDialog(tkinter.Toplevel):
               which the dialog is transient; may be None.
         """
         tkinter.Toplevel.__init__(self, parent)
-        self.title("Nápověda")
+        self.title("Help")
         self.transient(parent)
 
         self.grab_set()
@@ -67,6 +67,9 @@ class HelpDialog(tkinter.Toplevel):
 
         # close the dialog on 'x' click
         self.protocol("WM_DELETE_WINDOW", self.destroy)
+
+        # resize help window
+        self.geometry("800x600")
 
     def ok(self):
         """
