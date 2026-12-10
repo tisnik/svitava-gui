@@ -15,6 +15,7 @@
 import tkinter
 
 from gui.common.image_button import image_button
+from gui.dialogs.renderer_dialog import RendererDialog
 
 
 class ComplexFractalTypeDialog(tkinter.Toplevel):
@@ -90,6 +91,9 @@ class ComplexFractalTypeDialog(tkinter.Toplevel):
         # close the dialog on 'x' click
         self.protocol("WM_DELETE_WINDOW", self.destroy)
 
+        # save the icons
+        self.icons = icons
+
         # get the focus
         self.grab_set()
         self.parent = parent
@@ -118,7 +122,7 @@ class ComplexFractalTypeDialog(tkinter.Toplevel):
         self.wait_window()
 
     def on_mandelbrot_clicked(self) -> None:
-        pass
+        RendererDialog(self, self.icons)
 
     def on_julia_clicked(self) -> None:
         pass
