@@ -74,22 +74,42 @@ class Menubar(tkinter.Menu):
 
         self.renderer_menu = tkinter.Menu(self, tearoff=0, font=menu_font)
         self.renderer_menu.add_command(
-            label="New fractal",
+            label="New fractal dialog",
             image=icons.fractal_new_icon,
             compound="left",
             underline=0,
             accelerator="Ctrl+N",
             command=self.command_fractal_type_dialog,
         )
-        self.renderer_menu.add_separator()
         self.renderer_menu.add_command(
-            label="New pattern",
+            label="New pattern dialog",
             image=icons.pattern_new_icon,
             compound="left",
-            underline=0,
+            underline=4,
             accelerator="Ctrl+P",
             command=self.command_pattern_type_dialog,
         )
+        self.renderer_menu.add_separator()
+
+        fractal_submenu = tkinter.Menu(self.renderer_menu, tearoff=False, font=menu_font)
+        fractal_submenu.add_command(label="Project A", command=lambda: print("Project A"))
+        fractal_submenu.add_command(label="Project B", command=lambda: print("Project B"))
+        self.renderer_menu.add_cascade(
+            label="Fractal selection",
+            image=icons.menu_icon,
+            compound="left",
+            underline=0,
+            menu=fractal_submenu)
+
+        pattern_submenu = tkinter.Menu(self.renderer_menu, tearoff=False, font=menu_font)
+        pattern_submenu.add_command(label="Project A", command=lambda: print("Project A"))
+        pattern_submenu.add_command(label="Project B", command=lambda: print("Project B"))
+        self.renderer_menu.add_cascade(
+            label="Pattern selection",
+            image=icons.menu_icon,
+            compound="left",
+            underline=8,
+            menu=pattern_submenu)
 
         self.processor_menu = tkinter.Menu(self, tearoff=0, font=menu_font)
         self.processor_menu.add_command(
