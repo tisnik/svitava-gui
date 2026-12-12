@@ -1,3 +1,5 @@
+"""Helpers for creating image-based Tkinter buttons."""
+
 #
 #  (C) Copyright 2019, 2026  Pavel Tisnovsky
 #
@@ -14,6 +16,7 @@ from collections.abc import Callable
 
 import tkinter
 
+
 def image_button(
     placement: tkinter.Widget,
     text: str,
@@ -24,7 +27,7 @@ def image_button(
     command: Callable,
 ) -> tuple[tkinter.Widget, tuple[tkinter.PhotoImage, tkinter.PhotoImage]]:
     """
-    Create and place a framed button for selecting a fractal/other type with hoverable icons.
+    Create and place a framed button for starting an action with hoverable icons.
 
     Parameters:
         - placement: The parent tkinter widget or container where the
@@ -44,15 +47,15 @@ def image_button(
           default states.
     """
     icons = (
-        tkinter.PhotoImage(file=f"images/{prefix}/" + icon_name + ".png"),
-        tkinter.PhotoImage(file=f"images/{prefix}/" + icon_name + "_bw.png"),
+        tkinter.PhotoImage(file=f"images/{prefix}/{icon_name}.png"),
+        tkinter.PhotoImage(file=f"images/{prefix}/{icon_name}_bw.png"),
     )
 
     button = tkinter.Button(placement, command=command)
     button.config(text=text, image=icons[1], compound=tkinter.TOP)
     button.grid(row=row, column=column)
 
-    button.bind("<Enter>", lambda e: button.config(image=icons[0]))
-    button.bind("<Leave>", lambda e: button.config(image=icons[1]))
+    button.bind("<Enter>", lambda _: button.config(image=icons[0]))
+    button.bind("<Leave>", lambda _: button.config(image=icons[1]))
 
     return button, icons
