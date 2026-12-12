@@ -25,7 +25,7 @@ from gui.dialogs.settings_dialog import settings_dialog
 
 
 class Menubar(tkinter.Menu):
-    """Menu bar displayed on the main window."""
+    """Create the application's menubar and its dropdown menus."""
 
     def __init__(self, parent, main_window, icons, configuration: Configuration):
         """
@@ -38,41 +38,18 @@ class Menubar(tkinter.Menu):
               resources used by the menus (for example `icons`) and
               callbacks.
         """
-        super().__init__(tearoff=0)
-
-        main_menu_font = ("", configuration.main_menu_font_size)
-        menu_font = ("", configuration.menu_font_size)
+        super().__init__(parent, tearoff=False)
 
         self.parent = parent
         self.icons = icons
         self.main_window = main_window
 
-        self.file_menu = tkinter.Menu(self, tearoff=0, font=menu_font)
-        self.file_menu.add_command(
-            label="Load project",
-            image=icons.file_open_icon,
-            compound="left",
-            underline=0,
-            accelerator="Ctrl+L",
-        )
-        self.file_menu.add_command(
-            label="Save project",
-            image=icons.file_save_icon,
-            compound="left",
-            underline=0,
-            accelerator="Ctrl+S",
-        )
-        self.file_menu.add_separator()
-        self.file_menu.add_command(
-            label="Quit",
-            image=icons.exit_icon,
-            compound="left",
-            underline=0,
-            accelerator="Ctrl+Q",
-            command=parent.quit,
-        )
+        self.main_menu_font = ("", configuration.main_menu_font_size)
+        self.menu_font = ("", configuration.menu_font_size)
 
-        self.renderer_menu = tkinter.Menu(self, tearoff=0, font=menu_font)
+        self.file_menu = self._build_file_menu()
+
+        self.renderer_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
         self.renderer_menu.add_command(
             label="New fractal dialog",
             image=icons.fractal_new_icon,
@@ -91,7 +68,7 @@ class Menubar(tkinter.Menu):
         )
         self.renderer_menu.add_separator()
 
-        fractal_submenu = tkinter.Menu(self.renderer_menu, tearoff=False, font=menu_font)
+        fractal_submenu = tkinter.Menu(self.renderer_menu, tearoff=False, font=self.menu_font)
         fractal_submenu.add_command(label="Project A", command=lambda: print("Project A"))
         fractal_submenu.add_command(label="Project B", command=lambda: print("Project B"))
         self.renderer_menu.add_cascade(
@@ -101,7 +78,7 @@ class Menubar(tkinter.Menu):
             underline=0,
             menu=fractal_submenu)
 
-        pattern_submenu = tkinter.Menu(self.renderer_menu, tearoff=False, font=menu_font)
+        pattern_submenu = tkinter.Menu(self.renderer_menu, tearoff=False, font=self.menu_font)
         pattern_submenu.add_command(label="Project A", command=lambda: print("Project A"))
         pattern_submenu.add_command(label="Project B", command=lambda: print("Project B"))
         self.renderer_menu.add_cascade(
@@ -111,7 +88,7 @@ class Menubar(tkinter.Menu):
             underline=8,
             menu=pattern_submenu)
 
-        self.processor_menu = tkinter.Menu(self, tearoff=0, font=menu_font)
+        self.processor_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
         self.processor_menu.add_command(
             label="New filter",
             image=icons.filter_new_icon,
@@ -130,7 +107,7 @@ class Menubar(tkinter.Menu):
             command=self.command_color_mapper_dialog,
         )
 
-        self.compositor_menu = tkinter.Menu(self, tearoff=0, font=menu_font)
+        self.compositor_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
         self.compositor_menu.add_command(
             label="New connection",
             image=icons.draw_arrow_forward_icon,
@@ -140,7 +117,7 @@ class Menubar(tkinter.Menu):
             command=None,
         )
 
-        self.palette_menu = tkinter.Menu(self, tearoff=0, font=menu_font)
+        self.palette_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
         self.palette_menu.add_command(
             label="Load palette",
             image=icons.file_open_icon,
@@ -158,7 +135,7 @@ class Menubar(tkinter.Menu):
             label="Palette editor", image=icons.edit_icon, compound="left", underline=0
         )
 
-        self.settings_menu = tkinter.Menu(self, tearoff=0, font=menu_font)
+        self.settings_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
         self.settings_menu.add_command(
             label="Configuration",
             image=icons.configure_icon,
@@ -168,7 +145,7 @@ class Menubar(tkinter.Menu):
             command=self.settings_dialog,
         )
 
-        self.help_menu = tkinter.Menu(self, tearoff=0, font=menu_font)
+        self.help_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
         self.help_menu.add_command(
             label="Help",
             image=icons.help_faq_icon,
@@ -188,31 +165,31 @@ class Menubar(tkinter.Menu):
         )
 
         self.add_cascade(
-            label="File", menu=self.file_menu, underline=0, font=main_menu_font
+            label="File", menu=self.file_menu, underline=0, font=self.main_menu_font
         )
         self.add_cascade(
-            label="Renderer", menu=self.renderer_menu, underline=0, font=main_menu_font
+            label="Renderer", menu=self.renderer_menu, underline=0, font=self.main_menu_font
         )
         self.add_cascade(
             label="Processor",
             menu=self.processor_menu,
             underline=0,
-            font=main_menu_font,
+            font=self.main_menu_font,
         )
         self.add_cascade(
             label="Compositor",
             menu=self.compositor_menu,
             underline=0,
-            font=main_menu_font,
+            font=self.main_menu_font,
         )
         self.add_cascade(
-            label="Palette", menu=self.palette_menu, underline=1, font=main_menu_font
+            label="Palette", menu=self.palette_menu, underline=1, font=self.main_menu_font
         )
         self.add_cascade(
-            label="Settings", menu=self.settings_menu, underline=0, font=main_menu_font
+            label="Settings", menu=self.settings_menu, underline=0, font=self.main_menu_font
         )
         self.add_cascade(
-            label="Help", menu=self.help_menu, underline=0, font=main_menu_font
+            label="Help", menu=self.help_menu, underline=0, font=self.main_menu_font
         )
 
         self.parent.bind("<F1>", lambda event: help())
@@ -220,6 +197,46 @@ class Menubar(tkinter.Menu):
         self.parent.bind(
             "<Control-n>", lambda event: self.command_fractal_type_dialog()
         )
+
+    def _build_file_menu(self):
+        """Create and return the File dropdown menu."""
+        menu = tkinter.Menu(self, tearoff=False, font=self.menu_font)
+        menu.add_command(
+            label="Load project",
+            image=self.icons.file_open_icon,
+            compound="left",
+            underline=0,
+            accelerator="Ctrl+L",
+            command=self.command_load_project,
+        )
+        menu.add_command(
+            label="Save project",
+            image=self.icons.file_save_icon,
+            compound="left",
+            underline=0,
+            accelerator="Ctrl+S",
+            command=self.command_save_project,
+        )
+        menu.add_separator()
+        menu.add_command(
+            label="Quit",
+            image=self.icons.exit_icon,
+            compound="left",
+            underline=0,
+            accelerator="Ctrl+Q",
+            command=self.parent.quit,
+        )
+        return menu
+
+    def command_load_project(self):
+        """Load project from selected file into workspace."""
+        # TODO: missing implementation
+        pass
+
+    def command_save_project(self):
+        """Save project into selected file."""
+        # TODO: missing implementation
+        pass
 
     def command_fractal_type_dialog(self):
         """
