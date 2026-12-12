@@ -36,25 +36,25 @@ class SettingsDialog(tkinter.Toplevel):
         self.group3 = tkinter.LabelFrame(self, text="Directories", padx=5, pady=8)
 
         # frame group #1
-        l = tkinter.Label(self.group1, text="Test")
-        l.grid(row=1, column=1, sticky="W", padx=5, pady=5)
+        label = tkinter.Label(self.group1, text="Test")
+        label.grid(row=1, column=1, sticky="W", padx=5, pady=5)
 
         self.group1.grid(row=1, column=1, sticky="WE")
 
         # frame group #2
-        l = tkinter.Label(self.group2, text="Test")
-        l.grid(row=1, column=1, sticky="W", padx=5, pady=5)
+        label = tkinter.Label(self.group2, text="Test")
+        label.grid(row=1, column=1, sticky="W", padx=5, pady=5)
 
         self.group2.grid(row=2, column=1, sticky="WE")
 
         # frame group #3
         self.group3.grid(row=3, column=1, sticky="WE")
-        l = tkinter.Label(self.group3, text="Test")
-        l.grid(row=1, column=1, sticky="W", padx=5, pady=5)
+        label = tkinter.Label(self.group3, text="Test")
+        label.grid(row=1, column=1, sticky="W", padx=5, pady=5)
 
         # rest
-        okButton = tkinter.Button(self, text="OK", command=self.ok)
-        okButton.grid(row=4, column=1, sticky="W")
+        ok_button = tkinter.Button(self, text="OK", command=self.ok)
+        ok_button.grid(row=4, column=1, sticky="W")
 
         # close the dialog on 'x' click
         self.protocol("WM_DELETE_WINDOW", self.destroy)
@@ -63,11 +63,11 @@ class SettingsDialog(tkinter.Toplevel):
         self.grab_set()
 
         # how the buttons should behave
-        self.bind("<Return>", lambda event: self.ok())
-        self.bind("<Escape>", lambda event: self.destroy())
+        self.bind("<Return>", lambda _: self.ok())
+        self.bind("<Escape>", lambda _: self.destroy())
 
         # get the focus
-        okButton.focus_set()
+        ok_button.focus_set()
 
     def ok(self) -> None:
         """Handle Ok button press."""
