@@ -83,5 +83,5 @@ class MainWindow:
         Sets the row index 2 and column index 2 weights on the root grid so
         widgets placed there grow when the main window is resized.
         """
-        tkinter.Grid.rowconfigure(self.root, 2, weight=1)
-        tkinter.Grid.columnconfigure(self.root, 2, weight=1)
+        self.root.rowconfigure(2, weight=1)
+        self.root.columnconfigure(1, weight=1)
