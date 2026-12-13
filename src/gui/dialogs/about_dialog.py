@@ -19,5 +19,7 @@ from tkinter import messagebox
 def about() -> None:
     """Show 'about' dialog."""
     messagebox.showinfo(
-        "About Svitava GUI", "GUI interface for the Svitava fractal renderer"
+        "About Svitava GUI",
+        "GUI interface for the Svitava fractal renderer\n\n"
+        "Author Pavel Tišnovský"
     )
