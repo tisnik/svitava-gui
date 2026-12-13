@@ -14,13 +14,14 @@
 
 import tkinter
 
+from gui.icons import Icons
 from gui.common.image_button import image_button
 from gui.dialogs.renderer_dialog import RendererDialog
 
 
 class ComplexFractalTypeDialog(tkinter.Toplevel):
 
-    def __init__(self, parent: tkinter.Tk, icons) -> None:
+    def __init__(self, parent: tkinter.Tk, icons: Icons) -> None:
         """
         Create a modal top-level dialog for selecting a fractal in the complex plane.
 
