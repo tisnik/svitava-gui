@@ -48,45 +48,7 @@ class Menubar(tkinter.Menu):
         self.menu_font = ("", configuration.menu_font_size)
 
         self.file_menu = self._build_file_menu()
-
-        self.renderer_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
-        self.renderer_menu.add_command(
-            label="New fractal dialog",
-            image=icons.fractal_new_icon,
-            compound="left",
-            underline=0,
-            accelerator="Ctrl+N",
-            command=self.command_fractal_type_dialog,
-        )
-        self.renderer_menu.add_command(
-            label="New pattern dialog",
-            image=icons.pattern_new_icon,
-            compound="left",
-            underline=4,
-            accelerator="Ctrl+P",
-            command=self.command_pattern_type_dialog,
-        )
-        self.renderer_menu.add_separator()
-
-        fractal_submenu = tkinter.Menu(self.renderer_menu, tearoff=False, font=self.menu_font)
-        fractal_submenu.add_command(label="Project A", command=lambda: print("Project A"))
-        fractal_submenu.add_command(label="Project B", command=lambda: print("Project B"))
-        self.renderer_menu.add_cascade(
-            label="Fractal selection",
-            image=icons.menu_icon,
-            compound="left",
-            underline=0,
-            menu=fractal_submenu)
-
-        pattern_submenu = tkinter.Menu(self.renderer_menu, tearoff=False, font=self.menu_font)
-        pattern_submenu.add_command(label="Project A", command=lambda: print("Project A"))
-        pattern_submenu.add_command(label="Project B", command=lambda: print("Project B"))
-        self.renderer_menu.add_cascade(
-            label="Pattern selection",
-            image=icons.menu_icon,
-            compound="left",
-            underline=8,
-            menu=pattern_submenu)
+        self.renderer_menu = self._build_renderer_menu()
 
         self.processor_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
         self.processor_menu.add_command(
@@ -227,6 +189,76 @@ class Menubar(tkinter.Menu):
             command=self.parent.quit,
         )
         return menu
+
+    def _build_renderer_menu(self):
+        """Create and return the Renderer dropdown, including its submenus."""
+        menu = tkinter.Menu(self, tearoff=False, font=self.menu_font)
+        menu.add_command(
+            label="New fractal dialog",
+            image=self.icons.fractal_new_icon,
+            compound="left",
+            underline=0,
+            accelerator="Ctrl+N",
+            command=self.command_fractal_type_dialog,
+        )
+        menu.add_command(
+            label="New pattern dialog",
+            image=self.icons.pattern_new_icon,
+            compound="left",
+            underline=4,
+            accelerator="Ctrl+P",
+            command=self.command_pattern_type_dialog,
+        )
+        menu.add_separator()
+        menu.add_cascade(
+            label="Fractal selection",
+            image=self.icons.menu_icon,
+            compound="left",
+            underline=0,
+            menu=self._build_fractal_selection_submenu(menu),
+        )
+        menu.add_cascade(
+            label="Pattern selection",
+            image=self.icons.menu_icon,
+            compound="left",
+            underline=8,
+            menu=self._build_pattern_selection_submenu(menu),
+        )
+        return menu
+
+    def _build_fractal_selection_submenu(self, parent_menu):
+        """Create and return a fractal selection submenu.
+
+        Args:
+            parent_menu: Menu that will own the returned submenu.
+        """
+        submenu = tkinter.Menu(parent_menu, tearoff=False, font=self.menu_font)
+        submenu.add_command(
+            label="Project A",
+            command=lambda: print("Project A"),
+        )
+        submenu.add_command(
+            label="Project B",
+            command=lambda: print("Project B"),
+        )
+        return submenu
+
+    def _build_pattern_selection_submenu(self, parent_menu):
+        """Create and return a pattern selection submenu.
+
+        Args:
+            parent_menu: Menu that will own the returned submenu.
+        """
+        submenu = tkinter.Menu(parent_menu, tearoff=False, font=self.menu_font)
+        submenu.add_command(
+            label="Project A",
+            command=lambda: print("Project A"),
+        )
+        submenu.add_command(
+            label="Project B",
+            command=lambda: print("Project B"),
+        )
+        return submenu
 
     def command_load_project(self):
         """Load project from selected file into workspace."""
