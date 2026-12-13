@@ -14,11 +14,12 @@
 
 import tkinter
 
+from gui.icons import Icons
 from gui.common.image_button import image_button
 
 class DynamicFractalTypeDialog(tkinter.Toplevel):
 
-    def __init__(self, parent: tkinter.Tk, icons) -> None:
+    def __init__(self, parent: tkinter.Tk, icons: Icons) -> None:
         """
         Initialize the DynamicFractalTypeDialog as a Toplevel window attached to the given parent.
 
