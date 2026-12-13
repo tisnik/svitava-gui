@@ -14,6 +14,7 @@
 
 import tkinter
 
+from gui.icons import Icons
 from gui.common.image_button import image_button
 from gui.dialogs.complex_fractal_type_dialog import ComplexFractalTypeDialog
 from gui.dialogs.dynamic_fractal_type_dialog import DynamicFractalTypeDialog
@@ -24,7 +25,7 @@ from gui.dialogs.help_dialog import help
 
 class FractalTypeDialog(tkinter.Toplevel):
 
-    def __init__(self, parent: tkinter.Tk, icons) -> None:
+    def __init__(self, parent: tkinter.Tk, icons: Icons) -> None:
         """
         Initialize the fractal type selection dialog as a modal top-level window.
 
