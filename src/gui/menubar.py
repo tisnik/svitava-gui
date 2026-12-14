@@ -49,25 +49,7 @@ class Menubar(tkinter.Menu):
 
         self.file_menu = self._build_file_menu()
         self.renderer_menu = self._build_renderer_menu()
-
-        self.processor_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
-        self.processor_menu.add_command(
-            label="New filter",
-            image=icons.filter_new_icon,
-            compound="left",
-            underline=4,
-            accelerator="Ctrl+F",
-            command=self.command_filter_type_dialog,
-        )
-        self.processor_menu.add_separator()
-        self.processor_menu.add_command(
-            label="New color mapper",
-            image=icons.fill_color_icon,
-            compound="left",
-            underline=4,
-            accelerator="Ctrl+C",
-            command=self.command_color_mapper_dialog,
-        )
+        self.processor_menu = self._build_processor_menu()
 
         self.compositor_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
         self.compositor_menu.add_command(
@@ -259,6 +241,28 @@ class Menubar(tkinter.Menu):
             command=lambda: print("Project B"),
         )
         return submenu
+
+    def _build_processor_menu(self):
+        """Create and return the Processor dropdown menu."""
+        menu = tkinter.Menu(self, tearoff=False, font=self.menu_font)
+        menu.add_command(
+            label="New filter",
+            image=self.icons.filter_new_icon,
+            compound="left",
+            underline=4,
+            accelerator="Ctrl+F",
+            command=self.command_filter_type_dialog,
+        )
+        menu.add_separator()
+        menu.add_command(
+            label="New color mapper",
+            image=self.icons.fill_color_icon,
+            compound="left",
+            underline=4,
+            accelerator="Ctrl+C",
+            command=self.command_color_mapper_dialog,
+        )
+        return menu
 
     def command_load_project(self):
         """Load project from selected file into workspace."""

@@ -14,8 +14,6 @@
 
 import tkinter
 
-"""Main window shown on screen."""
-
 from tkinter import messagebox
 
 from configuration import Configuration
@@ -71,7 +69,8 @@ class MainWindow:
         application's main event loop.
         """
         answer = messagebox.askyesno(
-            "Do you want to quit the program?", "Do you want to quit the program?"
+            "Do you want to quit the program?",
+            "Do you want to quit the program?",
         )
         if answer:
             self.root.quit()
