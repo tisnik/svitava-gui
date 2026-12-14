@@ -14,10 +14,11 @@
 
 import tkinter
 
+from gui.icons import Icons
 
 class IFSFractalTypeDialog(tkinter.Toplevel):
 
-    def __init__(self, parent: tkInter.Tk, icons):
+    def __init__(self, parent: tkinter.Tk, icons: Icons) -> None:
         """
         Create the IFSFractalTypeDialog as a tkinter Toplevel window attached to the given parent.
 
