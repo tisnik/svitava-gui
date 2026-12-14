@@ -13,7 +13,9 @@ class Configuration:
         Initialize the Configuration instance and load the configuration file.
 
         Parameters:
-            path (str): Directory where Configuration.CONFIG_FILE_NAME is located; defaults to the current directory. The parsed configuration is stored in the instance attribute `config`.
+            path (str): Directory where Configuration.CONFIG_FILE_NAME is
+            located; defaults to the current directory. The parsed
+            configuration is stored in the instance attribute `config`.
         """
         self.config = configparser.ConfigParser()
         self.config.read(path + "/" + Configuration.CONFIG_FILE_NAME)
@@ -96,10 +98,11 @@ class Configuration:
             option (str): Name of the option within the section.
 
         Raises:
-            Exception: If the option is missing; the exception message indicates the missing option and section in 'config.ini' (Czech).
+            Exception: If the option is missing; the exception message
+            indicates the missing option and section in 'config.ini'
         """
         if not self.config.has_option(section, option):
-            msg = f"V konfiguračním souboru 'config.ini' chybí volba '{option}' v sekci '{section}'"
+            msg = f"Missing configuration option {option} in config file 'config.ini' section '{section}'"
             raise Exception(msg)
 
     def check_configuration(self) -> None:
@@ -107,7 +110,8 @@ class Configuration:
         Validate that the loaded configuration contains the required UI size options.
 
         Raises:
-            Exception: if the 'window_width' or 'window_height' option is missing in the 'ui' section.
+            Exception: if the 'window_width' or 'window_height' option is
+            missing in the 'ui' section.
         """
         self.check_configuration_option("ui", "window_width")
         self.check_configuration_option("ui", "window_height")
