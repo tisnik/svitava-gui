@@ -14,10 +14,12 @@
 
 import tkinter
 
+from gui.icons import Icons
+
 
 class LSystemFractalTypeDialog(tkinter.Toplevel):
 
-    def __init__(self, parent: tkInter.Tk, icons):
+    def __init__(self, parent: tkinter.Tk, icons: Icons) -> None:
         """
         Initialize the LSystemFractalTypeDialog attached to the given parent window.
 
@@ -30,16 +32,16 @@ class LSystemFractalTypeDialog(tkinter.Toplevel):
         top_part.grid(row=1, column=1, sticky="NWSE")
 
         # rest
-        cancelButton = tkinter.Button(
+        cancel_button = tkinter.Button(
             self,
             text="Cancel",
             width=100,
             image=icons.exit_icon,
             compound=tkinter.LEFT,
             command=self.cancel)
-        cancelButton.grid(row=2, column=1, sticky="NWSE")
+        cancel_button.grid(row=2, column=1, sticky="NWSE")
 
-        helpButton = tkinter.Button(
+        help_button = tkinter.Button(
             self,
             text="Help",
             width=100,
@@ -47,10 +49,10 @@ class LSystemFractalTypeDialog(tkinter.Toplevel):
             compound=tkinter.LEFT,
             command=self.help,
         )
-        helpButton.grid(row=2, column=2, sticky="NWSE")
+        help_button.grid(row=2, column=2, sticky="NWSE")
 
         # how the buttons should behave
-        self.bind("<Escape>", lambda event: self.destroy())
+        self.bind("<Escape>", lambda _: self.destroy())
 
         # don't display the dialog in list of opened windows
         self.transient(parent)
@@ -61,13 +63,14 @@ class LSystemFractalTypeDialog(tkinter.Toplevel):
         # get the focus
         self.grab_set()
         self.parent = parent
-        cancelButton.focus_set()
+        cancel_button.focus_set()
 
     def cancel(self):
         """
         Close the dialog window.
 
-        Destroys the Toplevel window, closing the dialog and releasing its associated resources.
+        Destroys the Toplevel window, closing the dialog and releasing its
+        associated resources.
         """
         self.destroy()
 
