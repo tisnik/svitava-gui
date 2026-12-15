@@ -20,4 +20,4 @@ class RendererPalette(tkinter.LabelFrame):
 
     def __init__(self, parent) -> None:
         """Initialize the palette."""
-        super().__init__(parent, text="Výkres", padx=5, pady=5)
+        super().__init__(parent, text="Renderer", padx=5, pady=5)
