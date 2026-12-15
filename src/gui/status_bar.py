@@ -26,7 +26,12 @@ class StatusBar(tkinter.Frame):
             master (tkinter.Tk): Parent window or container for the status bar.
         """
         tkinter.Frame.__init__(self, master)
-        self.label = tkinter.Label(self, bd=1, relief=tkinter.SUNKEN, anchor=tkinter.W)
+        self.label = tkinter.Label(
+            self,
+            bd=1,
+            relief=tkinter.SUNKEN,
+            anchor=tkinter.W,
+        )
         self.label.pack(fill=tkinter.X)
 
     def set(self, format, *args) -> None:
