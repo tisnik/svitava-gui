@@ -7,14 +7,13 @@ maintainers = [
 ]
 readme = "README.md"
 license = {file = "LICENSE"}
-
-
+dependencies = [
+    "pillow>=13.0.0",
+]
 
 [tool.pdm.version]
 source = "file"
 path = "src/version.py"
-
-
 
 [tool.ruff]
 #select = ["E", "F", "W", "C", "D"]

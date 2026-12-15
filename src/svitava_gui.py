@@ -1,3 +1,5 @@
+"""Entry point to Svitava GUI application."""
+
 #
 #  (C) Copyright 2019, 2020, 2026  Pavel Tisnovsky
 #
