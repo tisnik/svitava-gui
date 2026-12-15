@@ -50,7 +50,7 @@ class Toolbar(tkinter.LabelFrame):
             self,
             text="Load project",
             image=icons.file_open_icon,
-            command=None,
+            command=self.command_load_project,
         )
         Tooltip(self.button_project_load, "Load project")
 
@@ -58,7 +58,7 @@ class Toolbar(tkinter.LabelFrame):
             self,
             text="Save project",
             image=icons.file_save_icon,
-            command=None,
+            command=self.command_save_project,
         )
         Tooltip(self.button_project_save, "Save project")
 
@@ -82,7 +82,7 @@ class Toolbar(tkinter.LabelFrame):
             self,
             text="New filter",
             image=icons.filter_new_icon,
-            command=None,
+            command=self.command_new_filter,
         )
         Tooltip(self.button_new_filter, "New filter")
 
@@ -90,7 +90,7 @@ class Toolbar(tkinter.LabelFrame):
             self,
             text="New color mapper",
             image=icons.fill_color_icon,
-            command=None,
+            command=self.command_new_color_mapper,
         )
         Tooltip(self.button_new_color_mapper, "New color mapper")
 
@@ -98,7 +98,7 @@ class Toolbar(tkinter.LabelFrame):
             self,
             text="New connection",
             image=icons.draw_arrow_forward_icon,
-            command=None,
+            command=self.command_new_connection,
         )
         Tooltip(self.button_new_connection, "New connection")
 
@@ -106,7 +106,7 @@ class Toolbar(tkinter.LabelFrame):
             self,
             text="Palette editor",
             image=icons.edit_icon,
-            command=None,
+            command=self.command_palette_editor,
         )
         Tooltip(self.button_palette_editor, "Palette editor")
 
@@ -170,6 +170,32 @@ class Toolbar(tkinter.LabelFrame):
         """
         button["state"] = "normal"
 
+    def command_load_project(self):
+        """Load project from selected file into workspace."""
+        # TODO: missing implementation
+        pass
+
+    def command_save_project(self):
+        """Save project into selected file."""
+        # TODO: missing implementation
+        pass
+
+    def command_new_filter(self):
+        # TODO: missing implementation
+        pass
+
+    def command_new_color_mapper(self):
+        # TODO: missing implementation
+        pass
+
+    def command_new_connection(self):
+        # TODO: missing implementation
+        pass
+
+    def command_palette_editor(self):
+        # TODO: missing implementation
+        pass
+
     def command_fractal_type_dialog(self):
         """
         Open the fractal-type selection dialog.
@@ -184,7 +210,7 @@ class Toolbar(tkinter.LabelFrame):
 
         Displays the dialog that lets the user choose a pattern type to create.
         """
-        select_pattern_type_dialog(self.parent)
+        select_pattern_type_dialog(self.parent, self.icons)
 
     def settings_dialog(self):
         """
