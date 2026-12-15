@@ -46,7 +46,7 @@ class Tooltip:
         self.id: Optional[str] = None
         self.tw = None
 
-    def enter(self, event: tkinter.Event | None = None) -> None:
+    def enter(self, _: tkinter.Event | None = None) -> None:
         """
         Schedule the tooltip to appear after the configured delay when the pointer enters widget.
 
@@ -56,7 +56,7 @@ class Tooltip:
         """
         self.schedule()
 
-    def leave(self, event: tkinter.Event | None = None) -> None:
+    def leave(self, _: tkinter.Event | None = None) -> None:
         """
         Cancel any scheduled tooltip display and hide the tooltip when the pointer leaves widget.
 
@@ -89,7 +89,7 @@ class Tooltip:
         if id:
             self.widget.after_cancel(id)
 
-    def showtip(self, event=None) -> None:
+    def showtip(self, _: tkinter.Event | None = None) -> None:
         """
         Display the tooltip near the associated widget.
 
@@ -100,7 +100,8 @@ class Tooltip:
                 event (tkinter.Event | None): Optional event that triggered
                 showing the tooltip; ignored by this method.
         """
-        x = y = 0
+        x: int = 0
+        y: int = 0
         x, y, _, _ = self.widget.bbox("insert")
         x += self.widget.winfo_rootx() + 25
         y += self.widget.winfo_rooty() + 20
@@ -124,8 +125,9 @@ class Tooltip:
         """
         Hide the tooltip window if present and clear the internal reference.
 
-        This destroys the tooltip's toplevel window (if one exists) and sets the
-        internal tooltip attribute to None so the tooltip is no longer shown.
+        This destroys the tooltip's toplevel window (if one exists) and sets
+        the internal tooltip attribute to None so the tooltip is no longer
+        shown.
         """
         tw = self.tw
         self.tw = None
