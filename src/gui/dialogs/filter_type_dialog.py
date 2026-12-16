@@ -32,11 +32,11 @@ class FilterTypeDialog(tkinter.Toplevel):
         top_part.grid(row=1, column=1, sticky="NWSE")
 
         # rest
-        cancelButton = tkinter.Button(self, text="Cancel", command=self.cancel)
-        cancelButton.grid(row=2, column=1, sticky="NWSE")
+        cancel_button = tkinter.Button(self, text="Cancel", command=self.cancel)
+        cancel_button.grid(row=2, column=1, sticky="NWSE")
 
         # how the buttons should behave
-        self.bind("<Escape>", lambda event: self.destroy())
+        self.bind("<Escape>", lambda _: self.destroy())
 
         # don't display the dialog in list of opened windows
         self.transient(parent)
