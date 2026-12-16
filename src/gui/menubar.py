@@ -50,16 +50,7 @@ class Menubar(tkinter.Menu):
         self.file_menu = self._build_file_menu()
         self.renderer_menu = self._build_renderer_menu()
         self.processor_menu = self._build_processor_menu()
-
-        self.compositor_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
-        self.compositor_menu.add_command(
-            label="New connection",
-            image=icons.draw_arrow_forward_icon,
-            compound="left",
-            underline=4,
-            accelerator="Ctrl+A",
-            command=None,
-        )
+        self.compositor_menu = self._build_compositor_menu()
 
         self.palette_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
         self.palette_menu.add_command(
@@ -264,6 +255,19 @@ class Menubar(tkinter.Menu):
         )
         return menu
 
+    def _build_compositor_menu(self):
+        """Create and return the Compositor dropdown menu."""
+        menu = tkinter.Menu(self, tearoff=False, font=self.menu_font)
+        menu.add_command(
+            label="New connection",
+            image=self.icons.draw_arrow_forward_icon,
+            compound="left",
+            underline=4,
+            accelerator="Ctrl+A",
+            command=self.command_new_connection,
+        )
+        return menu
+
     def command_load_project(self):
         """Load project from selected file into workspace."""
         # TODO: missing implementation
@@ -313,3 +317,8 @@ class Menubar(tkinter.Menu):
         Displays the dialog with configuration/settings.
         """
         settings_dialog(self.parent)
+
+    def command_new_connection(self):
+        """
+        Open new connection dialog.
+        """
