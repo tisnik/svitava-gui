@@ -41,29 +41,71 @@ class ComplexFractalTypeDialog(tkinter.Toplevel):
         top_part.grid(row=1, column=1, columnspan=2, sticky="NWSE")
 
         _mandelbrot_button, _mandelbrot_icons = image_button(
-            top_part, "Mandelbrot variants", "cplx", "mandelbrot", 0, 1, self.on_mandelbrot_clicked
+            top_part,
+            "Mandelbrot variants",
+            "cplx",
+            "mandelbrot",
+            0,
+            1,
+            self.on_mandelbrot_clicked,
         )
         _julia_button, _julia_icons = image_button(
-            top_part, "Julia variants", "cplx", "julia", 0, 2, self.on_julia_clicked
+            top_part,
+            "Julia variants",
+            "cplx",
+            "julia",
+            0,
+            2,
+            self.on_julia_clicked,
         )
         _barnsley_button, _barnsley_icons = image_button(
-            top_part, "Barnsley", "cplx", "barnsley1", 1, 1, self.on_barnsley_clicked
+            top_part,
+            "Barnsley",
+            "cplx",
+            "barnsley1",
+            1,
+            1,
+            self.on_barnsley_clicked,
         )
         _barnsley_button, _barnsley_icons = image_button(
-            top_part, "Barnsley Julia", "cplx", "barnsleyj", 1, 2, self.on_barnsley_clicked
+            top_part,
+            "Barnsley Julia",
+            "cplx",
+            "barnsleyj",
+            1,
+            2,
+            self.on_barnsley_clicked,
         )
         _magnet1_button, _magnet1_icons = image_button(
-            top_part, "Magnet", "cplx", "magnet1", 2, 1, self.on_magnet1_clicked
+            top_part,
+            "Magnet",
+            "cplx",
+            "magnet1",
+            2,
+            1,
+            self.on_magnet1_clicked,
         )
         _magnet2_button, _magnet2_icons = image_button(
-            top_part, "Magnet Julia", "cplx", "magnet2", 2, 2, self.on_magnet2_clicked
+            top_part,
+            "Magnet Julia",
+            "cplx",
+            "magnet2",
+            2,
+            2,
+            self.on_magnet2_clicked,
         )
         _newton_button, _newton_icons = image_button(
-            top_part, "Newton fractal", "cplx", "newton", 3, 1, self.on_newton_clicked
+            top_part,
+            "Newton fractal",
+            "cplx",
+            "newton",
+            3,
+            1,
+            self.on_newton_clicked,
         )
 
         # rest
-        cancelButton = tkinter.Button(
+        cancel_button = tkinter.Button(
             self,
             text="Cancel",
             width=100,
@@ -71,9 +113,9 @@ class ComplexFractalTypeDialog(tkinter.Toplevel):
             compound=tkinter.LEFT,
             command=self.cancel,
         )
-        cancelButton.grid(row=2, column=1, sticky="NWSE")
+        cancel_button.grid(row=2, column=1, sticky="NWSE")
 
-        helpButton = tkinter.Button(
+        help_button = tkinter.Button(
             self,
             text="Help",
             width=100,
@@ -81,10 +123,10 @@ class ComplexFractalTypeDialog(tkinter.Toplevel):
             compound=tkinter.LEFT,
             command=self.help,
         )
-        helpButton.grid(row=2, column=2, sticky="NWSE")
+        help_button.grid(row=2, column=2, sticky="NWSE")
 
         # how the buttons should behave
-        self.bind("<Escape>", lambda event: self.destroy())
+        self.bind("<Escape>", lambda _: self.destroy())
 
         # don't display the dialog in list of opened windows
         self.transient(parent)
