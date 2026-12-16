@@ -17,6 +17,7 @@ import tkinter
 from gui.icons import Icons
 from gui.common.image_button import image_button
 
+
 class DynamicFractalTypeDialog(tkinter.Toplevel):
 
     def __init__(self, parent: tkinter.Tk, icons: Icons) -> None:
@@ -33,13 +34,17 @@ class DynamicFractalTypeDialog(tkinter.Toplevel):
               be attached.
         """
         tkinter.Toplevel.__init__(self, parent)
-        top_part = tkinter.LabelFrame(
-            self, text="Dynamic system", padx=5, pady=5
-        )
+        top_part = tkinter.LabelFrame(self, text="Dynamic system", padx=5, pady=5)
         top_part.grid(row=1, column=1, sticky="NWSE")
 
         _lorenz_button, _lorenz_icons = image_button(
-            top_part, "Lorenz", "dynamic", "lorenz", 0, 1, self.on_lorenz_clicked
+            top_part,
+            "Lorenz",
+            "dynamic",
+            "lorenz",
+            0,
+            1,
+            self.on_lorenz_clicked,
         )
 
         # rest
@@ -64,7 +69,7 @@ class DynamicFractalTypeDialog(tkinter.Toplevel):
         helpButton.grid(row=2, column=2, sticky="NWSE")
 
         # how the buttons should behave
-        self.bind("<Escape>", lambda event: self.destroy())
+        self.bind("<Escape>", lambda _: self.destroy())
 
         # don't display the dialog in list of opened windows
         self.transient(parent)
@@ -101,4 +106,3 @@ class DynamicFractalTypeDialog(tkinter.Toplevel):
 
     def on_lorenz_clicked(self) -> None:
         pass
-
