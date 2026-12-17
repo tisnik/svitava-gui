@@ -51,24 +51,7 @@ class Menubar(tkinter.Menu):
         self.renderer_menu = self._build_renderer_menu()
         self.processor_menu = self._build_processor_menu()
         self.compositor_menu = self._build_compositor_menu()
-
-        self.palette_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
-        self.palette_menu.add_command(
-            label="Load palette",
-            image=icons.file_open_icon,
-            compound="left",
-            underline=0,
-        )
-        self.palette_menu.add_command(
-            label="Save palette",
-            image=icons.file_save_icon,
-            compound="left",
-            underline=0,
-        )
-        self.palette_menu.add_separator()
-        self.palette_menu.add_command(
-            label="Palette editor", image=icons.edit_icon, compound="left", underline=0
-        )
+        self.palette_menu = self._build_palette_menu()
 
         self.settings_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
         self.settings_menu.add_command(
@@ -268,6 +251,33 @@ class Menubar(tkinter.Menu):
         )
         return menu
 
+    def _build_palette_menu(self):
+        """Create and return the Palette dropdown menu."""
+        menu = tkinter.Menu(self, tearoff=False, font=self.menu_font)
+        menu.add_command(
+            label="Load palette",
+            image=self.icons.file_open_icon,
+            compound="left",
+            underline=0,
+            command=self.command_load_palette,
+        )
+        menu.add_command(
+            label="Save palette",
+            image=self.icons.file_save_icon,
+            compound="left",
+            underline=0,
+            command=self.command_save_palette,
+        )
+        menu.add_separator()
+        menu.add_command(
+            label="Palette editor",
+            image=self.icons.edit_icon,
+            compound="left",
+            underline=0,
+            command=self.command_palette_editor,
+        )
+        return menu
+
     def command_load_project(self):
         """Load project from selected file into workspace."""
         # TODO: missing implementation
@@ -321,4 +331,19 @@ class Menubar(tkinter.Menu):
     def command_new_connection(self):
         """
         Open new connection dialog.
+        """
+
+    def command_load_palette(self):
+        """
+        Open load palette dialog.
+        """
+
+    def command_save_palette(self):
+        """
+        Open save palette dialog.
+        """
+
+    def command_palette_editor(self):
+        """
+        Open the palette editor.
         """
