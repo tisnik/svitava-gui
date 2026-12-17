@@ -39,7 +39,7 @@ class PatternTypeDialog(tkinter.Toplevel):
         #button.grid(row=1, column=1)
 
         # rest
-        cancelButton = tkinter.Button(
+        cancel_button = tkinter.Button(
             self,
             text="Cancel",
             width=100,
@@ -47,9 +47,9 @@ class PatternTypeDialog(tkinter.Toplevel):
             compound=tkinter.LEFT,
             command=self.cancel,
         )
-        cancelButton.grid(row=2, column=1, sticky="NWSE")
+        cancel_button.grid(row=2, column=1, sticky="NWSE")
 
-        helpButton = tkinter.Button(
+        help_button = tkinter.Button(
             self,
             text="Help",
             width=100,
@@ -57,10 +57,10 @@ class PatternTypeDialog(tkinter.Toplevel):
             compound=tkinter.LEFT,
             command=self.help,
         )
-        helpButton.grid(row=2, column=2, sticky="NWSE")
+        help_button.grid(row=2, column=2, sticky="NWSE")
 
         # how the buttons should behave
-        self.bind("<Escape>", lambda event: self.destroy())
+        self.bind("<Escape>", lambda _: self.destroy())
 
         # don't display the dialog in list of opened windows
         self.transient(parent)
