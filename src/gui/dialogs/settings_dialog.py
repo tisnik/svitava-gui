@@ -31,9 +31,24 @@ class SettingsDialog(tkinter.Toplevel):
         # don't display the dialog in list of opened windows
         self.transient(parent)
 
-        self.group1 = tkinter.LabelFrame(self, text="Renderer", padx=5, pady=8)
-        self.group2 = tkinter.LabelFrame(self, text="User interface", padx=5, pady=8)
-        self.group3 = tkinter.LabelFrame(self, text="Directories", padx=5, pady=8)
+        self.group1 = tkinter.LabelFrame(
+            self,
+            text="Renderer",
+            padx=5,
+            pady=8,
+        )
+        self.group2 = tkinter.LabelFrame(
+            self,
+            text="User interface",
+            padx=5,
+            pady=8,
+        )
+        self.group3 = tkinter.LabelFrame(
+            self,
+            text="Directories",
+            padx=5,
+            pady=8,
+        )
 
         # frame group #1
         label = tkinter.Label(self.group1, text="Test")
