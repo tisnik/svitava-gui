@@ -52,16 +52,7 @@ class Menubar(tkinter.Menu):
         self.processor_menu = self._build_processor_menu()
         self.compositor_menu = self._build_compositor_menu()
         self.palette_menu = self._build_palette_menu()
-
-        self.settings_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
-        self.settings_menu.add_command(
-            label="Configuration",
-            image=icons.configure_icon,
-            compound="left",
-            underline=0,
-            accelerator="F9",
-            command=self.settings_dialog,
-        )
+        self.settings_menu = self._build_settings_menu()
 
         self.help_menu = tkinter.Menu(self, tearoff=0, font=self.menu_font)
         self.help_menu.add_command(
@@ -275,6 +266,19 @@ class Menubar(tkinter.Menu):
             compound="left",
             underline=0,
             command=self.command_palette_editor,
+        )
+        return menu
+
+    def _build_settings_menu(self):
+        """Create and return the Settings dropdown menu."""
+        menu = tkinter.Menu(self, tearoff=False, font=self.menu_font)
+        menu.add_command(
+            label="Configuration",
+            image=self.icons.configure_icon,
+            compound="left",
+            underline=0,
+            accelerator="F9",
+            command=self.settings_dialog,
         )
         return menu
 
