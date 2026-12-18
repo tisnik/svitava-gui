@@ -13,12 +13,13 @@
 import tkinter
 
 from gui.canvas import Canvas
+from gui.icons import Icons
 from gui.renderer_palette import RendererPalette
 from gui.status_bar import StatusBar
 
 
 class RendererDialog(tkinter.Toplevel):
-    def __init__(self, parent, icons):
+    def __init__(self, parent, _: Icons):
         """
         Create a fractal renderer dialog.
 
@@ -46,7 +47,7 @@ class RendererDialog(tkinter.Toplevel):
         self.statusbar.grid(column=1, row=2, columnspan=2, sticky="WE")
 
         # how the buttons should behave
-        self.bind("<Escape>", lambda event: self.destroy())
+        self.bind("<Escape>", lambda _: self.destroy())
 
         # don't display the dialog in list of opened windows
         self.transient(parent)
