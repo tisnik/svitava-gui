@@ -17,6 +17,10 @@ import tkinter
 from gui.icons import Icons
 from gui.common.image_button import image_button
 from gui.dialogs.renderer_dialog import RendererDialog
+from gui.dialogs.barnsley_fractal_type_dialog import BarnsleyFractalTypeDialog
+from gui.dialogs.barnsley_julia_fractal_type_dialog import BarnsleyJuliaFractalTypeDialog
+from gui.dialogs.julia_fractal_type_dialog import JuliaFractalTypeDialog
+from gui.dialogs.mandelbrot_fractal_type_dialog import MandelbrotFractalTypeDialog
 
 
 class ComplexFractalTypeDialog(tkinter.Toplevel):
@@ -60,7 +64,7 @@ class ComplexFractalTypeDialog(tkinter.Toplevel):
         )
         _barnsley_button, _barnsley_icons = image_button(
             top_part,
-            "Barnsley",
+            "Barnsley variants",
             "cplx",
             "barnsley1",
             1,
@@ -74,11 +78,11 @@ class ComplexFractalTypeDialog(tkinter.Toplevel):
             "barnsleyj",
             1,
             2,
-            self.on_barnsley_clicked,
+            self.on_barnsley_julia_clicked,
         )
         _magnet1_button, _magnet1_icons = image_button(
             top_part,
-            "Magnet",
+            "Magnet variants",
             "cplx",
             "magnet1",
             2,
@@ -94,13 +98,22 @@ class ComplexFractalTypeDialog(tkinter.Toplevel):
             2,
             self.on_magnet2_clicked,
         )
+        _lambda_button, _lambda_icons = image_button(
+            top_part,
+            "Lambda fractal variants",
+            "cplx",
+            "lambda",
+            3,
+            1,
+            self.on_lambda_clicked,
+        )
         _newton_button, _newton_icons = image_button(
             top_part,
             "Newton fractal",
             "cplx",
             "newton",
             3,
-            1,
+            2,
             self.on_newton_clicked,
         )
 
@@ -165,18 +178,24 @@ class ComplexFractalTypeDialog(tkinter.Toplevel):
         self.wait_window()
 
     def on_mandelbrot_clicked(self) -> None:
-        RendererDialog(self, self.icons)
+        MandelbrotFractalTypeDialog(self, self.icons)
 
     def on_julia_clicked(self) -> None:
-        pass
+        JuliaFractalTypeDialog(self, self.icons)
 
     def on_barnsley_clicked(self) -> None:
-        pass
+        BarnsleyFractalTypeDialog(self, self.icons)
+
+    def on_barnsley_julia_clicked(self) -> None:
+        BarnsleyJuliaFractalTypeDialog(self, self.icons)
 
     def on_magnet1_clicked(self) -> None:
         pass
 
     def on_magnet2_clicked(self) -> None:
+        pass
+
+    def on_lambda_clicked(self) -> None:
         pass
 
     def on_newton_clicked(self) -> None:
